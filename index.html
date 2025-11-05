@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Integración por Partes</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+        
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+        
+        header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+        
+        .content {
+            padding: 40px;
+        }
+        
+        .section {
+            margin-bottom: 40px;
+            animation: fadeIn 0.6s ease-in;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        h2 {
+            color: #667eea;
+            font-size: 2em;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        h3 {
+            color: #764ba2;
+            font-size: 1.5em;
+            margin: 25px 0 15px 0;
+        }
+        
+        .icon {
+            font-size: 1.2em;
+        }
+        
+        .card {
+            background: #f8f9fa;
+            border-left: 5px solid #667eea;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 10px;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .card:hover {
+            transform: translateX(5px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+        }
+        
+        .formula {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            font-size: 1.8em;
+            text-align: center;
+            margin: 30px 0;
+            font-weight: bold;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+        }
+        
+        .example {
+            background: #e3f2fd;
+            border: 3px solid #2196F3;
+            padding: 30px;
+            border-radius: 15px;
+            margin: 25px 0;
+        }
+        
+        .step {
+            background: white;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 10px;
+            border-left: 4px solid #2196F3;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .step-number {
+            display: inline-block;
+            background: #2196F3;
+            color: white;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 35px;
+            font-weight: bold;
+            margin-right: 15px;
+        }
+        
+        .practice {
+            background: #fff3e0;
+            border: 3px solid #ff9800;
+            padding: 30px;
+            border-radius: 15px;
+            margin: 25px 0;
+        }
+        
+        .ilate {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .ilate-item {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            font-weight: bold;
+            transition: transform 0.3s;
+            cursor: pointer;
+        }
+        
+        .ilate-item:hover {
+            transform: scale(1.05);
+        }
+        
+        .ilate-letter {
+            font-size: 2em;
+            display: block;
+            margin-bottom: 10px;
+        }
+        
+        .tips {
+            background: #e8f5e9;
+            border-left: 5px solid #4caf50;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+        
+        .tips li {
+            margin: 10px 0;
+            padding-left: 10px;
+        }
+        
+        .highlight {
+            background: #ffeb3b;
+            padding: 3px 8px;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+        
+        button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.1em;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+        
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        .solution {
+            background: #f1f8e9;
+            padding: 25px;
+            border-radius: 10px;
+            margin-top: 20px;
+            border: 2px solid #8bc34a;
+        }
+        
+        ul, ol {
+            margin-left: 30px;
+            line-height: 1.8;
+        }
+        
+        p {
+            line-height: 1.8;
+            margin: 10px 0;
+        }
+        
+        strong {
+            color: #667eea;
+        }
+        
+        .math {
+            font-family: 'Courier New', monospace;
+            background: #f5f5f5;
+            padding: 5px 10px;
+            border-radius: 5px;
+            display: inline-block;
+            margin: 5px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎓 Integración por Partes</h1>
+            <p>Aprende desde cero de manera simple y visual</p>
+        </header>
+        
+        <div class="content">
+            <!-- Sección 1: Conceptos Básicos -->
+            <div class="section">
+                <h2><span class="icon">📚</span> ¿Qué necesitas saber antes?</h2>
+                
+                <div class="card">
+                    <h3>¿Qué es una DERIVADA?</h3>
+                    <p>Es la <strong>velocidad de cambio</strong> de algo.</p>
+                    <p><strong>Ejemplo:</strong> Si conduces un carro y tu posición es x(t) = 5t, tu velocidad (derivada) es 5.</p>
+                    
+                    <h4>Reglas básicas:</h4>
+                    <ul>
+                        <li>Si tengo <span class="math">x²</span>, su derivada es <span class="math">2x</span></li>
+                        <li>Si tengo <span class="math">x³</span>, su derivada es <span class="math">3x²</span></li>
+                        <li>Si tengo <span class="math">eˣ</span>, su derivada es <span class="math">eˣ</span> (¡se queda igual!)</li>
+                        <li>Si tengo <span class="math">sen(x)</span>, su derivada es <span class="math">cos(x)</span></li>
+                    </ul>
+                </div>
+                
+                <div class="card">
+                    <h3>¿Qué es una INTEGRAL?</h3>
+                    <p>Es el <strong>proceso inverso</strong> a derivar. Es como "deshacer" una derivada.</p>
+                    <p><strong>Símbolo:</strong> <span class="math">∫</span> (se lee "integral de...")</p>
+                    
+                    <p><strong>Ejemplo:</strong></p>
+                    <ul>
+                        <li>Si derivar x² me da 2x</li>
+                        <li>Entonces integrar 2x me devuelve x² + C</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Sección 2: Por qué existe -->
+            <div class="section">
+                <h2><span class="icon">🤔</span> ¿Por qué existe la Integración por Partes?</h2>
+                
+                <div class="card">
+                    <p>Imagina que quieres integrar esto:</p>
+                    <p><span class="math">∫ 2x dx</span> → Esto es FÁCIL, da <span class="math">x² + C</span></p>
+                    
+                    <p style="margin-top: 20px;">Pero... ¿qué pasa con esto?</p>
+                    <p><span class="math">∫ x · eˣ dx</span> → ¡Aquí tenemos <span class="highlight">DOS funciones multiplicadas!</span></p>
+                    
+                    <div style="margin-top: 20px; padding: 15px; background: #ffebee; border-radius: 8px;">
+                        <strong>El problema:</strong> No podemos integrar dos funciones multiplicadas directamente.<br>
+                        <strong>La solución:</strong> ¡Integración por partes! Es un truco matemático.
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Sección 3: La fórmula -->
+            <div class="section">
+                <h2><span class="icon">📐</span> La Fórmula Mágica</h2>
+                
+                <div class="formula">
+                    ∫ u · dv = u·v - ∫ v · du
+                </div>
+                
+                <div class="card">
+                    <h3>¿Qué significa en español?</h3>
+                    <ol>
+                        <li><strong>Separa</strong> tu integral en dos partes:
+                            <ul>
+                                <li>Una parte la llamas <span class="highlight">u</span> (no la integras todavía)</li>
+                                <li>La otra parte la llamas <span class="highlight">dv</span> (esta sí la vas a integrar)</li>
+                            </ul>
+                        </li>
+                        <li><strong>Calcula dos cosas nuevas:</strong>
+                            <ul>
+                                <li><span class="highlight">du</span> = Deriva u</li>
+                                <li><span class="highlight">v</span> = Integra dv</li>
+                            </ul>
+                        </li>
+                        <li><strong>Aplica la fórmula:</strong> Multiplica u por v, y réstale la integral de v por du</li>
+                    </ol>
+                </div>
+            </div>
+            
+            <!-- Sección 4: ILATE -->
+            <div class="section">
+                <h2><span class="icon">🎨</span> ¿Cómo elegir u y dv? La regla ILATE</h2>
+                
+                <p>Esta regla te dice qué función será <strong>u</strong>. La que aparezca PRIMERO en esta lista:</p>
+                
+                <div class="ilate">
+                    <div class="ilate-item">
+                        <span class="ilate-letter">I</span>
+                        Inversa<br>(arcsen, arctan)
+                    </div>
+                    <div class="ilate-item">
+                        <span class="ilate-letter">L</span>
+                        Logarítmica<br>(ln x)
+                    </div>
+                    <div class="ilate-item">
+                        <span class="ilate-letter">A</span>
+                        Algebraica<br>(x, x², x³)
+                    </div>
+                    <div class="ilate-item">
+                        <span class="ilate-letter">T</span>
+                        Trigonométrica<br>(sen x, cos x)
+                    </div>
+                    <div class="ilate-item">
+                        <span class="ilate-letter">E</span>
+                        Exponencial<br>(eˣ, 2ˣ)
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h3>Ejemplo de uso:</h3>
+                    <p>Si tienes <span class="math">x · eˣ</span></p>
+                    <ul>
+                        <li>x es Algebraica (A)</li>
+                        <li>eˣ es Exponencial (E)</li>
+                        <li>A viene antes que E</li>
+                        <li>Entonces <span class="highlight">u = x</span> y <span class="highlight">dv = eˣ dx</span></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Sección 5: Ejercicio Resuelto -->
+            <div class="section">
+                <h2><span class="icon">📝</span> Ejercicio Resuelto</h2>
+                
+                <div class="example">
+                    <h3 style="color: #1976D2; text-align: center; margin-bottom: 25px;">
+                        Calcular: ∫ x · eˣ dx
+                    </h3>
+                    
+                    <div class="step">
+                        <span class="step-number">1</span>
+                        <strong>Identificar u y dv (usar ILATE)</strong>
+                        <p>• x es Algebraica (A)<br>
+                        • eˣ es Exponencial (E)<br>
+                        • A viene primero → <span class="highlight">u = x</span> y <span class="highlight">dv = eˣ dx</span></p>
+                    </div>
+                    
+                    <div class="step">
+                        <span class="step-number">2</span>
+                        <strong>Calcular du y v</strong>
+                        <p>• <span class="highlight">du</span> = derivada de x = <span class="math">dx</span><br>
+                        • <span class="highlight">v</span> = integral de eˣ = <span class="math">eˣ</span></p>
+                    </div>
+                    
+                    <div class="step">
+                        <span class="step-number">3</span>
+                        <strong>Aplicar la fórmula</strong>
+                        <p>∫ u dv = u·v - ∫ v du</p>
+                        <p>∫ x·eˣ dx = (x)·(eˣ) - ∫ (eˣ)·(dx)</p>
+                        <p>∫ x·eˣ dx = x·eˣ - ∫ eˣ dx</p>
+                    </div>
+                    
+                    <div class="step">
+                        <span class="step-number">4</span>
+                        <strong>Resolver la nueva integral</strong>
+                        <p>∫ eˣ dx = eˣ</p>
+                    </div>
+                    
+                    <div style="background: #4caf50; color: white; padding: 20px; border-radius: 10px; text-align: center; font-size: 1.3em; margin-top: 20px;">
+                        <strong>RESULTADO FINAL:</strong><br>
+                        ∫ x·eˣ dx = x·eˣ - eˣ + C<br>
+                        o factorizado: <span style="font-size: 1.2em;">eˣ(x - 1) + C</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Sección 6: Ejercicio de Práctica -->
+            <div class="section">
+                <h2><span class="icon">🎯</span> ¡Ahora tú! Ejercicio de Práctica</h2>
+                
+                <div class="practice">
+                    <h3 style="color: #f57c00; text-align: center; margin-bottom: 25px;">
+                        Calcular: ∫ x · sen(x) dx
+                    </h3>
+                    
+                    <div class="tips">
+                        <h4>💡 Pistas paso a paso:</h4>
+                        <ol>
+                            <li>Identifica u y dv usando ILATE (¿Algebraica o Trigonométrica?)</li>
+                            <li>Calcula du (deriva u)</li>
+                            <li>Calcula v (recuerda: ∫ sen(x) dx = -cos(x))</li>
+                            <li>Aplica la fórmula: ∫ u dv = u·v - ∫ v du</li>
+                            <li>Resuelve la integral final (recuerda: ∫ cos(x) dx = sen(x))</li>
+                        </ol>
+                    </div>
+                    
+                    <div style="text-align: center; margin-top: 30px;">
+                        <button onclick="toggleSolution()">👁️ Ver Solución Completa</button>
+                    </div>
+                    
+                    <div id="solution" class="solution hidden">
+                        <h3 style="color: #558b2f; margin-bottom: 20px;">✅ Solución Paso a Paso</h3>
+                        
+                        <div class="step">
+                            <span class="step-number">1</span>
+                            <strong>Identificar u y dv</strong>
+                            <p>• x es Algebraica (A)<br>
+                            • sen(x) es Trigonométrica (T)<br>
+                            • A viene antes que T → <span class="highlight">u = x</span> y <span class="highlight">dv = sen(x) dx</span></p>
+                        </div>
+                        
+                        <div class="step">
+                            <span class="step-number">2</span>
+                            <strong>Calcular du y v</strong>
+                            <p>• <span class="highlight">du</span> = dx<br>
+                            • <span class="highlight">v</span> = -cos(x)</p>
+                        </div>
+                        
+                        <div class="step">
+                            <span class="step-number">3</span>
+                            <strong>Aplicar la fórmula</strong>
+                            <p>∫ x·sen(x) dx = x·(-cos(x)) - ∫ (-cos(x))·dx</p>
+                            <p>∫ x·sen(x) dx = -x·cos(x) + ∫ cos(x) dx</p>
+                        </div>
+                        
+                        <div class="step">
+                            <span class="step-number">4</span>
+                            <strong>Resolver la integral</strong>
+                            <p>∫ cos(x) dx = sen(x)</p>
+                        </div>
+                        
+                        <div style="background: #8bc34a; color: white; padding: 20px; border-radius: 10px; text-align: center; font-size: 1.3em; margin-top: 20px;">
+                            <strong>RESPUESTA FINAL:</strong><br>
+                            <span style="font-size: 1.2em;">∫ x·sen(x) dx = -x·cos(x) + sen(x) + C</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Sección 7: Consejos -->
+            <div class="section">
+                <h2><span class="icon">💡</span> Consejos Importantes</h2>
+                
+                <div class="tips">
+                    <ul>
+                        <li>✅ <strong>Verifica tu elección:</strong> La nueva integral debe ser MÁS FÁCIL que la original</li>
+                        <li>✅ <strong>La constante +C:</strong> Siempre agrégala al final (es una integral indefinida)</li>
+                        <li>✅ <strong>Comprueba tu respuesta:</strong> Deriva tu resultado para verificar</li>
+                        <li>✅ <strong>Practica ILATE:</strong> Es tu mejor amigo para elegir u y dv</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Resumen -->
+            <div class="section">
+                <h2><span class="icon">📖</span> Resumen en 3 Pasos</h2>
+                
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px;">
+                    <div style="background: #e3f2fd; padding: 20px; border-radius: 10px; text-align: center;">
+                        <div style="font-size: 3em; color: #2196F3;">1️⃣</div>
+                        <h3>Separar</h3>
+                        <p>Identifica u y dv usando ILATE</p>
+                    </div>
+                    <div style="background: #f3e5f5; padding: 20px; border-radius: 10px; text-align: center;">
+                        <div style="font-size: 3em; color: #9c27b0;">2️⃣</div>
+                        <h3>Calcular</h3>
+                        <p>Encuentra du (derivando) y v (integrando)</p>
+                    </div>
+                    <div style="background: #e8f5e9; padding: 20px; border-radius: 10px; text-align: center;">
+                        <div style="font-size: 3em; color: #4caf50;">3️⃣</div>
+                        <h3>Sustituir</h3>
+                        <p>Usa la fórmula y resuelve</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div style="text-align: center; padding: 40px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 15px; color: white; margin-top: 40px;">
+                <h2 style="color: white;">🌟 ¡Felicidades!</h2>
+                <p style="font-size: 1.2em;">Ya sabes qué es la integración por partes y cómo aplicarla.<br>¡Recuerda: la práctica hace al maestro!</p>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        function toggleSolution() {
+            const solution = document.getElementById('solution');
+            solution.classList.toggle('hidden');
+        }
+    </script>
+</body>
+</html>
